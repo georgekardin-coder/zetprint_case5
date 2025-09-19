@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дневник путешествий</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌍 Дневник путешествий</h1>
+      <div id="auth-section">
+        <div id="login-form">
+          <input type="text" id="username" placeholder="Введите ваше имя" required>
+          <button onclick="login()">Войти / Зарегистрироваться</button>
+        </div>
+        <div id="user-info" style="display: none;">
+          <span id="current-user"></span>
+          <button onclick="logout()">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Интерфейс создания путешествия -->
+      <section id="create-trip" style="display: none;">
+        <h2>📝 Записать новое путешествие</h2>
+        <input type="text" id="trip-title" placeholder="Название путешествия" required>
+        <textarea id="trip-description" placeholder="Описание (где был, что видел...)"></textarea>
+
+        <h3>📍 Местоположение</h3>
+        <div class="geo-group">
+          <button onclick="getLocation()">Определить моё местоположение</button>
+          <div id="location-display">Широта: — | Долгота: —</div>
+          <input type="hidden" id="trip-lat" value="">
+          <input type="hidden" id="trip-lng" value="">
+        </div>
+
+        <h3>📷 Загрузить фото</h3>
+        <input type="file" id="trip-photo" accept="image/*">
+
+        <h3>⭐ Оценки</h3>
+        <div class="rating-group">
+          <label>Безопасность: <select id="safety-rating">
+            <option value="1">1 — Очень опасно</option>
+            <option value="2">2 — Опасно</option>
+            <option value="3">3 — Нейтрально</option>
+            <option value="4">4 — Безопасно</option>
+            <option value="5" selected>5 — Очень безопасно</option>
+          </select></label>
+
+          <label>Удобство передвижения: <select id="transport-rating">
+            <option value="1">1 — Очень неудобно</option>
+            <option value="2">2 — Неудобно</option>
+            <option value="3">3 — Нормально</option>
+            <option value="4">4 — Удобно</option>
+            <option value="5" selected>5 — Очень удобно</option>
+          </select></label>
+
+          <label>Населённость: <select id="crowd-rating">
+            <option value="1">1 — Пустынно</option>
+            <option value="2">2 — Мало людей</option>
+            <option value="3">3 — Средне</option>
+            <option value="4">4 — Много людей</option>
+            <option value="5" selected>5 — Очень людно</option>
+          </select></label>
+        </div>
+
+        <button onclick="createTrip()">Сохранить путешествие</button>
+      </section>
+
+      <!-- Мои путешествия -->
+      <section id="my-trips" style="display: none;">
+        <h2>Мои путешествия</h2>
+        <div id="my-trips-list"></div>
+      </section>
+
+      <!-- Путешествия других пользователей -->
+      <section id="other-trips" style="display: none;">
+        <h2>Путешествия других пользователей</h2>
+        <select id="user-selector" onchange="loadOtherTrips()">
+          <option value="">Выберите пользователя</option>
+        </select>
+        <div id="other-trips-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
